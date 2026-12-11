@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks.js';
+---
+
+<BaseLayout
+	title="Landmarks & destinations"
+	description="Discover six heritage sites and natural destinations in Legazpi City and Albay."
+	currentPath="/landmarks"
+>
+	<PageHeader
+		eyebrow="Landmarks & destinations"
+		title="See Albay, slowly."
+		description="From storied stonework to quiet water and the sweep of a volcanic horizon, make space for the places that stay with you."
+		image="https://upload.wikimedia.org/wikipedia/commons/0/08/CAGSAWA_RUINS.jpg"
+		imageAlt="The historic Cagsawa bell tower and Mayon Volcano in Daraga, Albay."
+		credit="Tomas Tam"
+		creditUrl="https://commons.wikimedia.org/wiki/File:CAGSAWA_RUINS.jpg"
+	/>
+	<Section eyebrow="Six places, countless perspectives" title="Find your way into the story." description="Each stop offers a different way to understand the history, landscape, and everyday life of Albay.">
+		<div class="card-grid landmarks-grid">
+			{landmarks.map((landmark, index) => <LandmarkCard landmark={landmark} index={index + 1} />)}
+		</div>
+	</Section>
+	<section class="visitor-note shell">
+		<span class="note-mark" aria-hidden="true">i</span>
+		<p>Access conditions and volcanic safety advisories can change. Check with local authorities before visiting, and respect marked closures and community guidance.</p>
+		<a class="text-link" href="/visit">Read travel notes <span aria-hidden="true">↗</span></a>
+	</section>
+</BaseLayout>

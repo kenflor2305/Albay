@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout
+	title="Plan your visit"
+	description="Practical travel information for visiting Legazpi City and Albay, with an accessible visitor inquiry form."
+	currentPath="/visit"
+>
+	<PageHeader
+		eyebrow="A little planning goes a long way"
+		title="Make room for wonder."
+		description="Use these practical notes to plan a more comfortable, considerate journey through Legazpi City and Albay."
+		image="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Mayon_Volcano_and_the_Sleeping_Lion.jpg/1920px-Mayon_Volcano_and_the_Sleeping_Lion.jpg"
+		imageAlt="Mayon Volcano rises above the Sleeping Lion hill in Albay."
+		credit="Chrizluminario"
+		creditUrl="https://commons.wikimedia.org/wiki/File:Mayon_Volcano_and_the_Sleeping_Lion.jpg"
+	/>
+	<Section eyebrow="Getting here & getting around" title="The journey is part of it." description="Travel options and services can change. Check with transport operators and local authorities for current routes and schedules.">
+		<div class="travel-grid">
+			<article class="travel-card" data-reveal>
+				<span class="travel-number">01</span><h2>By air</h2>
+				<p>Legazpi Airport serves the city and surrounding province. Confirm current routes, flight availability, and airport transfers with your airline and accommodation.</p>
+			</article>
+			<article class="travel-card" data-reveal>
+				<span class="travel-number">02</span><h2>By road</h2>
+				<p>Intercity buses connect the Bicol region with other parts of Luzon. Journey times vary with traffic and weather; check with operators for departure points and current schedules.</p>
+			</article>
+			<article class="travel-card" data-reveal>
+				<span class="travel-number">03</span><h2>Around Albay</h2>
+				<p>Jeepneys and tricycles serve many local routes, with private transfers available through local providers. Agree on your destination and fare before setting off.</p>
+			</article>
+		</div>
+	</Section>
+	<section class="season-section">
+		<div class="shell season-grid">
+			<div class="season-copy" data-reveal>
+				<p class="eyebrow">Weather &amp; timing</p>
+				<h2>Come prepared for the tropics.</h2>
+				<p>Albay has a tropical climate. Conditions are often drier from around November to May and wetter from June to October, but rain and tropical cyclones can affect travel at any time.</p>
+				<p>For more comfortable outdoor days, many visitors choose the drier months. April and May can be especially hot; carry water, sun protection, and light rain gear year-round.</p>
+			</div>
+			<aside class="safety-card">
+				<p class="eyebrow">Before you go</p>
+				<h3>Safety comes first.</h3>
+				<ul>
+					<li>Check PAGASA weather advisories and local government announcements.</li>
+					<li>Follow PHIVOLCS bulletins and all Mayon danger-zone restrictions.</li>
+					<li>Allow flexible time for rain, road conditions, and event-related traffic.</li>
+					<li>Carry drinking water, sun protection, and any personal medication.</li>
+				</ul>
+			</aside>
+		</div>
+	</section>
+	<Section eyebrow="Travel with intention" title="Small choices, lasting impact." description="A thoughtful visit supports the communities and places that make Albay special.">
+		<div class="tips-row">
+			<p><span>01</span> Carry cash for small local purchases; availability of digital payment varies.</p>
+			<p><span>02</span> Dress respectfully at churches and cultural sites, and ask before taking portraits.</p>
+			<p><span>03</span> Buy from local makers and follow posted guidance at natural and heritage sites.</p>
+		</div>
+	</Section>
+	<section class="contact-section" id="contact">
+		<div class="shell contact-grid">
+			<div class="contact-copy" data-reveal>
+				<p class="eyebrow">Visitor information</p>
+				<h2>Have a question<br />about your trip?</h2>
+				<p>Send us a note or share feedback about this guide. Please note that this demo form validates your message locally and does not transmit or store it.</p>
+			</div>
+			<ContactForm />
+		</div>
+	</section>
+</BaseLayout>

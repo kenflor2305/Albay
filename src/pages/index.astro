@@ -1,16 +1,81 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { landmarks } from '../data/landmarks.js';
+import { festivals } from '../data/festivals.js';
+
+const featuredLandmarks = landmarks.slice(0, 3);
+const featuredFestivals = festivals.slice(0, 2);
+const heroImage = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Mayon_Volcano_and_the_Sleeping_Lion.jpg/1920px-Mayon_Volcano_and_the_Sleeping_Lion.jpg';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Discover Albay"
+	description="Explore the landscapes, landmarks, living traditions, and festivals of Legazpi City and Albay, Bicol."
+	currentPath="/"
+>
+	<section class="home-hero">
+		<img class="hero-image" src={heroImage} alt="Mayon Volcano and the Sleeping Lion hill in Albay, Philippines." fetchpriority="high" />
+		<div class="hero-overlay"></div>
+		<div class="hero-content shell">
+			<p class="eyebrow light-eyebrow hero-kicker">Legazpi City &amp; Albay · Bicol, Philippines</p>
+			<h1 class="hero-title">ALBAY<span class="wordmark-period">.</span></h1>
+			<p class="hero-copy">Discover the beauty, heritage, and culture beneath the majestic Mayon.</p>
+			<div class="hero-actions">
+				<a class="button button-light" href="/landmarks">Explore destinations <span aria-hidden="true">↗</span></a>
+				<a class="text-link light-link" href="/visit">Plan your visit <span aria-hidden="true">↓</span></a>
+			</div>
+		</div>
+		<div class="hero-bottom shell">
+			<span>13°08′ N &nbsp; 123°44′ E</span>
+			<span>Scroll to discover <span aria-hidden="true">↓</span></span>
+		</div>
+		<a class="hero-photo-credit" href="https://commons.wikimedia.org/wiki/File:Mayon_Volcano_and_the_Sleeping_Lion.jpg" target="_blank" rel="noreferrer">Photo: Chrizluminario / Wikimedia Commons</a>
+	</section>
+
+	<Section eyebrow="A place shaped by fire" title="A landscape with a story to tell." description="In Albay, the journey moves from the unmistakable silhouette of Mayon to old stone churches, quiet lakes, and the warmth of Bicolano hospitality.">
+		<div class="intro-band" data-reveal>
+			<p class="intro-statement">Nature, heritage, and everyday life—<em>all in one remarkable corner of Bicol.</em></p>
+			<a class="text-link" href="/landmarks">Meet the landmarks <span aria-hidden="true">↗</span></a>
+		</div>
+	</Section>
+
+	<Section eyebrow="Places to remember" title="The landmarks of Albay." description="Begin with the places that reveal the region’s history and its enduring connection to Mayon." className="soft-section">
+		<div class="card-grid featured-grid">
+			{featuredLandmarks.map((landmark, index) => <LandmarkCard landmark={landmark} index={index + 1} />)}
+		</div>
+		<div class="section-end-link"><a class="button button-outline" href="/landmarks">Explore all landmarks <span aria-hidden="true">↗</span></a></div>
+	</Section>
+
+	<section class="culture-panel">
+		<div class="culture-image-wrap">
+			<img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Magayon_Festival.jpg" alt="A vibrant community celebration at the Magayon Festival in Albay." loading="lazy" />
+			<a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Magayon_Festival.jpg" target="_blank" rel="noreferrer">Photo: Dexbaldon / Wikimedia Commons</a>
+		</div>
+		<div class="culture-copy" data-reveal>
+			<p class="eyebrow">Culture in motion</p>
+			<h2>Stories that bring us together.</h2>
+			<p>From the heroic figures of the Ibalong epic to the beloved melody of Sarung Banggi, Albay’s traditions live in its music, food, craft, and community celebrations.</p>
+			<a class="text-link" href="/festivals">Discover Bicolano culture <span aria-hidden="true">↗</span></a>
+		</div>
+	</section>
+
+	<Section eyebrow="Gather, celebrate, remember" title="A calendar of living traditions." description="Join celebrations shaped by folklore, music, and the pride of Albay’s towns and cities.">
+		<div class="card-grid festival-preview-grid">
+			{featuredFestivals.map((festival) => <FestivalCard festival={festival} />)}
+		</div>
+		<div class="section-end-link"><a class="button button-outline" href="/festivals">Explore all festivals <span aria-hidden="true">↗</span></a></div>
+	</Section>
+
+	<section class="closing-banner">
+		<div class="closing-banner-image" aria-hidden="true"></div>
+		<div class="closing-content shell" data-reveal>
+			<p class="eyebrow light-eyebrow">Your Albay story starts here</p>
+			<h2>Come for the view.<br />Stay for the feeling.</h2>
+			<a class="button button-light" href="/visit">Plan a thoughtful trip <span aria-hidden="true">↗</span></a>
+		</div>
+		<a class="hero-photo-credit closing-photo-credit" href="https://commons.wikimedia.org/wiki/File:Mayon_Volcano_and_the_Sleeping_Lion.jpg" target="_blank" rel="noreferrer">Photo: Chrizluminario / Wikimedia Commons</a>
+	</section>
+</BaseLayout>

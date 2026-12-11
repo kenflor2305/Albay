@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { festivals } from '../data/festivals.js';
+---
+
+<BaseLayout
+	title="Festivals & culture"
+	description="Explore the Ibalong, Magayon, Tabak, and Sarung Banggi festivals and cultural traditions of Albay."
+	currentPath="/festivals"
+>
+	<PageHeader
+		eyebrow="Festivals & culture"
+		title="The spirit of Albay, shared."
+		description="A region’s stories are never still. They move through music, dance, pageantry, and the people who welcome you in."
+		image="https://upload.wikimedia.org/wikipedia/commons/4/41/Magayon_Festival.jpg"
+		imageAlt="A colorful Magayon Festival performance in Albay."
+		credit="Dexbaldon"
+		creditUrl="https://commons.wikimedia.org/wiki/File:Magayon_Festival.jpg"
+	/>
+	<Section eyebrow="Meet the celebrations" title="Culture, carried forward." description="Festival traditions reflect the character of each community. Check with the relevant local government for the latest public program before traveling.">
+		<div class="card-grid festival-grid">
+			{festivals.map((festival) => <FestivalCard festival={festival} />)}
+		</div>
+	</Section>
+	<section class="festival-guidance">
+		<div class="shell guidance-grid">
+			<div data-reveal>
+				<p class="eyebrow">Join with care</p>
+				<h2>Be a considerate guest.</h2>
+				<p>Celebrations are first and foremost for the people who call these places home. A little awareness makes the experience better for everyone.</p>
+			</div>
+			<div class="guidance-list">
+				<article><span>01</span><div><h3>Ask before photographing</h3><p>Be especially thoughtful with performers, children, and sacred or private moments.</p></div></article>
+				<article><span>02</span><div><h3>Follow the local lead</h3><p>Respect event staff, crowd-control routes, local customs, and any restricted areas.</p></div></article>
+				<article><span>03</span><div><h3>Leave places as you found them</h3><p>Use waste bins, support local vendors, and keep heritage spaces clean and undisturbed.</p></div></article>
+			</div>
+		</div>
+	</section>
+	<section class="schedule-note shell">
+		<p class="eyebrow">Planning ahead</p>
+		<h2>Festival dates are not fixed.</h2>
+		<p>The periods shown here are typical, not confirmed schedules. Festival dates, event lineups, access, and traffic plans can change annually. Confirm details through the city or municipal government’s official channels before booking.</p>
+		<a class="text-link" href="/visit">Get travel tips <span aria-hidden="true">↗</span></a>
+	</section>
+</BaseLayout>
