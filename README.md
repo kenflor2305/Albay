@@ -10,7 +10,7 @@ A minimalist, responsive travel guide to Legazpi City and Albay, Bicol, Philippi
 - Reusable Astro components and data-driven landmark and festival cards.
 - GSAP and ScrollTrigger reveals, card motion, and a scroll progress indicator, disabled for reduced-motion preferences.
 - Accessible inquiry form with server-side validation, a spam honeypot, and email delivery through Resend.
-- Vercel server endpoint for inquiries, with the visitor's address configured as Reply-To.
+- Vercel server endpoint for inquiries, with a branded HTML email, plain-text fallback, and the visitor's address configured as Reply-To.
 - Destination photographs with credits and source links in the interface.
 
 ## Technology
