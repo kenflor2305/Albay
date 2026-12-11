@@ -77,6 +77,7 @@ npm run dev
 ```
 
 The development server is available at `http://localhost:4321`.
+`npm run preview` is a compatibility alias for `npm run dev`; it starts Astro's development server and is not a preview of the production build. The Vercel adapter does not support `astro preview`.
 
 ## Build
 
