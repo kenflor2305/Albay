@@ -28,7 +28,10 @@ const { title, description, currentPath } = Astro.props;
 			try {
 				const savedTheme = localStorage.getItem('albay-theme');
 				const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-				document.documentElement.dataset.theme = savedTheme || preferredTheme;
+				const theme = savedTheme || preferredTheme;
+				document.documentElement.dataset.theme = theme;
+				const themeColor = document.querySelector('meta[name="theme-color"]');
+				if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#292929' : '#f5f3ee');
 			} catch {
 				document.documentElement.dataset.theme = 'light';
 			}

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="Inquiry error"
+	description="We could not process your inquiry. Please return to the Visit page and try again."
+	currentPath="/error"
+>
+	<section class="form-result-section">
+		<div class="shell">
+			<div class="form-result-card">
+				<p class="eyebrow">Visitor information</p>
+				<h1>Something Went Wrong</h1>
+				<p>We couldn't process your inquiry at this time. Please check your information and try again.</p>
+				<a class="button button-dark" href="/visit#contact">Try Again <span aria-hidden="true">↗</span></a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
