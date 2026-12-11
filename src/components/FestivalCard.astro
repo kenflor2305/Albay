@@ -1,0 +1,31 @@
+---
+interface Props {
+	festival: {
+		name: string;
+		location: string;
+		period: string;
+		image: string;
+		imageAlt: string;
+		description: string;
+		activities: string;
+		credit: string;
+		creditUrl: string;
+	};
+}
+
+const { festival } = Astro.props;
+---
+
+<article class="festival-card" data-card>
+	<a class="festival-image" href={festival.creditUrl} target="_blank" rel="noreferrer" aria-label={`View image source for ${festival.name}`}>
+		<img src={festival.image} alt={festival.imageAlt} loading="lazy" />
+		<span class="festival-period">{festival.period}</span>
+	</a>
+	<div class="festival-card-body">
+		<p class="card-meta"><span>{festival.location}</span></p>
+		<h2>{festival.name}</h2>
+		<p>{festival.description}</p>
+		<p class="festival-activities"><strong>What to look for</strong>{festival.activities}</p>
+		<a class="photo-credit" href={festival.creditUrl} target="_blank" rel="noreferrer">Photo: {festival.credit}</a>
+	</div>
+</article>

@@ -1,0 +1,64 @@
+---
+---
+
+<form class="contact-form" id="visitor-inquiry" novalidate>
+	<div class="form-grid">
+		<div class="form-field">
+			<label for="full-name">Full name <span aria-hidden="true">*</span></label>
+			<input id="full-name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="form-feedback" />
+		</div>
+		<div class="form-field">
+			<label for="email">Email address <span aria-hidden="true">*</span></label>
+			<input id="email" name="email" type="email" autocomplete="email" required aria-describedby="form-feedback" />
+		</div>
+		<div class="form-field form-field-wide">
+			<label for="subject">Subject <span aria-hidden="true">*</span></label>
+			<input id="subject" name="subject" type="text" required minlength="3" aria-describedby="form-feedback" />
+		</div>
+		<div class="form-field form-field-wide">
+			<label for="message">Message <span aria-hidden="true">*</span></label>
+			<textarea id="message" name="message" rows="5" required minlength="10" aria-describedby="form-feedback"></textarea>
+		</div>
+	</div>
+	<div class="form-submit-row">
+		<button class="button button-dark" type="submit">Send your inquiry <span aria-hidden="true">↗</span></button>
+		<p class="form-hint">Required fields are marked with an asterisk.</p>
+	</div>
+	<p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('#visitor-inquiry');
+	const feedback = document.querySelector<HTMLElement>('#form-feedback');
+
+	if (form && feedback) {
+		const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea'));
+		fields.forEach((field) => {
+			field.addEventListener('input', () => {
+				field.setAttribute('aria-invalid', String(!field.validity.valid));
+			});
+		});
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			const invalidFields = fields.filter((field) => !field.validity.valid);
+			fields.forEach((field) => field.setAttribute('aria-invalid', String(!field.validity.valid)));
+			const invalidField = invalidFields[0];
+			if (invalidField) {
+				const label = form.querySelector<HTMLLabelElement>(`label[for="${invalidField.id}"]`);
+				const fieldName = label?.textContent?.replace('*', '').trim() || 'the highlighted field';
+				feedback.textContent = `Please check ${fieldName.toLowerCase()}: ${invalidField.validationMessage}`;
+				feedback.classList.add('is-error');
+				feedback.classList.remove('is-success');
+				invalidField.focus();
+				return;
+			}
+
+			feedback.textContent = 'Thank you. Your message passed local validation. This guide does not yet send or store inquiries.';
+			feedback.classList.add('is-success');
+			feedback.classList.remove('is-error');
+			form.reset();
+			fields.forEach((field) => field.removeAttribute('aria-invalid'));
+		});
+	}
+</script>

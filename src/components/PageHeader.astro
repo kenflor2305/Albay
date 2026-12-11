@@ -1,0 +1,24 @@
+---
+interface Props {
+	eyebrow: string;
+	title: string;
+	description: string;
+	image: string;
+	imageAlt: string;
+	credit: string;
+	creditUrl: string;
+}
+
+const { eyebrow, title, description, image, imageAlt, credit, creditUrl } = Astro.props;
+---
+
+<section class="page-hero">
+	<img class="page-hero-image" src={image} alt={imageAlt} fetchpriority="high" />
+	<div class="page-hero-shade"></div>
+	<div class="page-hero-content shell">
+		<p class="eyebrow light-eyebrow">{eyebrow}</p>
+		<h1>{title}</h1>
+		<p class="page-hero-description">{description}</p>
+	</div>
+	<a class="page-hero-caption" href={creditUrl} target="_blank" rel="noreferrer">Photo: {credit} / Wikimedia Commons</a>
+</section>

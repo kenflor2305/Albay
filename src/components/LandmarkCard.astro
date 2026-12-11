@@ -1,0 +1,35 @@
+---
+interface Props {
+	index: number;
+	landmark: {
+		name: string;
+		category: string;
+		location: string;
+		image: string;
+		imageAlt: string;
+		description: string;
+		details: string;
+		credit: string;
+		creditUrl: string;
+	};
+}
+
+const { landmark, index } = Astro.props;
+---
+
+<article class="landmark-card" data-card>
+	<a class="card-image-link" href={landmark.creditUrl} target="_blank" rel="noreferrer" aria-label={`View image source for ${landmark.name}`}>
+		<img src={landmark.image} alt={landmark.imageAlt} loading="lazy" />
+		<span class="image-index" aria-hidden="true">AL / {String(index).padStart(2, '0')}</span>
+	</a>
+	<div class="landmark-card-body">
+		<div class="card-meta"><span>{landmark.category}</span><span>{landmark.location}</span></div>
+		<h2>{landmark.name}</h2>
+		<p>{landmark.description}</p>
+		<details class="learn-more">
+			<summary>Learn more <span aria-hidden="true">↗</span></summary>
+			<p>{landmark.details}</p>
+		</details>
+		<a class="photo-credit" href={landmark.creditUrl} target="_blank" rel="noreferrer">Photo: {landmark.credit}</a>
+	</div>
+</article>
