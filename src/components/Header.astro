@@ -31,7 +31,7 @@ const links = [
 					{link.label}
 				</a>
 			))}
-			<button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch color theme">
+			<button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch color theme">
 				<svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 					<circle cx="12" cy="12" r="3.7"></circle>
 					<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
@@ -49,6 +49,7 @@ const links = [
 	const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
 	const navigation = document.querySelector<HTMLElement>('#primary-navigation');
 	const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle');
+	const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
 
 	if (menuButton && navigation) {
 		const closeMenu = () => {
@@ -72,7 +73,8 @@ const links = [
 	if (themeButton) {
 		const updateThemeButton = () => {
 			const isDark = document.documentElement.dataset.theme === 'dark';
-			themeButton.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+			themeButton.setAttribute('aria-pressed', String(isDark));
+			themeColor?.setAttribute('content', isDark ? '#292929' : '#f5f3ee');
 		};
 
 		updateThemeButton();
