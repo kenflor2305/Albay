@@ -1,0 +1,48 @@
+const commons = 'https://commons.wikimedia.org/wiki/File:';
+
+export const festivals = [
+	{
+		name: 'Ibalong Festival',
+		location: 'Legazpi City',
+		period: 'Usually in August',
+		image: 'https://upload.wikimedia.org/wikipedia/commons/0/08/CAGSAWA_RUINS.jpg',
+		imageAlt: 'Cagsawa Ruins, an Albay heritage landmark in the landscape of the Ibalong Festival.',
+		description: 'A lively celebration inspired by the Ibalong epic and its legendary Bicolano heroes Baltog, Handyong, and Bantong.',
+		activities: 'Street performances, costumed presentations, community events, and retellings of the regional epic.',
+		credit: 'Tomas Tam',
+		creditUrl: `${commons}CAGSAWA_RUINS.jpg`,
+	},
+	{
+		name: 'Magayon Festival',
+		location: 'Province of Albay',
+		period: 'Usually in May',
+		image: 'https://upload.wikimedia.org/wikipedia/commons/4/41/Magayon_Festival.jpg',
+		imageAlt: 'A colorful Magayon Festival celebration in Legazpi, Albay.',
+		description: 'A province-wide celebration of Albay’s culture, communities, local talent, and the legend of Mayon.',
+		activities: 'Cultural showcases, community gatherings, performances, and events celebrating local food and crafts.',
+		credit: 'Dexbaldon',
+		creditUrl: `${commons}Magayon_Festival.jpg`,
+	},
+	{
+		name: 'Tabak Festival',
+		location: 'Tabaco City',
+		period: 'Often around June',
+		image: 'https://upload.wikimedia.org/wikipedia/commons/4/41/Magayon_Festival.jpg',
+		imageAlt: 'A Magayon Festival performance in Albay, shown as a regional cultural reference rather than a Tabak Festival photograph.',
+		description: 'A city celebration whose name honors Tabaco’s local identity and the region’s well-known blade-making heritage.',
+		activities: 'Expect community programs and cultural performances; the exact public program is announced locally each year.',
+		credit: 'Dexbaldon',
+		creditUrl: `${commons}Magayon_Festival.jpg`,
+	},
+	{
+		name: 'Sarung Banggi Festival',
+		location: 'Santo Domingo',
+		period: 'Usually in May',
+		image: 'https://upload.wikimedia.org/wikipedia/commons/4/41/Magayon_Festival.jpg',
+		imageAlt: 'A Magayon Festival celebration in Albay, shown as a regional cultural reference rather than a Sarung Banggi Festival photograph.',
+		description: 'A musical and cultural tribute to “Sarung Banggi,” the beloved Bicol song composed by Potenciano Gregorio.',
+		activities: 'Music, dance, and community events celebrating the song and Santo Domingo’s cultural heritage.',
+		credit: 'Dexbaldon',
+		creditUrl: `${commons}Magayon_Festival.jpg`,
+	},
+];
